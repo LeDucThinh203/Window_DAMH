@@ -1,0 +1,11 @@
+E:\NamHoc_2023-2024\Lap_Trinh_Tren_Moi_Truong_Window\DoAn\DoAn\QuanLyBanHangBus\bin\Debug\QuanLyBanHangBus.dll
+E:\NamHoc_2023-2024\Lap_Trinh_Tren_Moi_Truong_Window\DoAn\DoAn\QuanLyBanHangBus\bin\Debug\QuanLyBanHangBus.pdb
+E:\NamHoc_2023-2024\Lap_Trinh_Tren_Moi_Truong_Window\DoAn\DoAn\QuanLyBanHangBus\bin\Debug\QuanLyBanHangDAL.dll
+E:\NamHoc_2023-2024\Lap_Trinh_Tren_Moi_Truong_Window\DoAn\DoAn\QuanLyBanHangBus\bin\Debug\QuanLyBanHangEntity.dll
+E:\NamHoc_2023-2024\Lap_Trinh_Tren_Moi_Truong_Window\DoAn\DoAn\QuanLyBanHangBus\bin\Debug\QuanLyBanHangDAL.pdb
+E:\NamHoc_2023-2024\Lap_Trinh_Tren_Moi_Truong_Window\DoAn\DoAn\QuanLyBanHangBus\bin\Debug\QuanLyBanHangEntity.pdb
+E:\NamHoc_2023-2024\Lap_Trinh_Tren_Moi_Truong_Window\DoAn\DoAn\QuanLyBanHangBus\obj\Debug\QuanLyBanHangBus.csproj.AssemblyReference.cache
+E:\NamHoc_2023-2024\Lap_Trinh_Tren_Moi_Truong_Window\DoAn\DoAn\QuanLyBanHangBus\obj\Debug\QuanLyBanHangBus.csproj.CoreCompileInputs.cache
+E:\NamHoc_2023-2024\Lap_Trinh_Tren_Moi_Truong_Window\DoAn\DoAn\QuanLyBanHangBus\obj\Debug\QuanLyBa.14B9FF0F.Up2Date
+E:\NamHoc_2023-2024\Lap_Trinh_Tren_Moi_Truong_Window\DoAn\DoAn\QuanLyBanHangBus\obj\Debug\QuanLyBanHangBus.dll
+E:\NamHoc_2023-2024\Lap_Trinh_Tren_Moi_Truong_Window\DoAn\DoAn\QuanLyBanHangBus\obj\Debug\QuanLyBanHangBus.pdb

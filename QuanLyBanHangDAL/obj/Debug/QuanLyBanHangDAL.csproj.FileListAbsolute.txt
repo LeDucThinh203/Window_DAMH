@@ -1,0 +1,9 @@
+E:\NamHoc_2023-2024\Lap_Trinh_Tren_Moi_Truong_Window\DoAn\DoAn\QuanLyBanHangDAL\bin\Debug\QuanLyBanHangDAL.dll
+E:\NamHoc_2023-2024\Lap_Trinh_Tren_Moi_Truong_Window\DoAn\DoAn\QuanLyBanHangDAL\bin\Debug\QuanLyBanHangDAL.pdb
+E:\NamHoc_2023-2024\Lap_Trinh_Tren_Moi_Truong_Window\DoAn\DoAn\QuanLyBanHangDAL\bin\Debug\QuanLyBanHangEntity.dll
+E:\NamHoc_2023-2024\Lap_Trinh_Tren_Moi_Truong_Window\DoAn\DoAn\QuanLyBanHangDAL\bin\Debug\QuanLyBanHangEntity.pdb
+E:\NamHoc_2023-2024\Lap_Trinh_Tren_Moi_Truong_Window\DoAn\DoAn\QuanLyBanHangDAL\obj\Debug\QuanLyBanHangDAL.csproj.AssemblyReference.cache
+E:\NamHoc_2023-2024\Lap_Trinh_Tren_Moi_Truong_Window\DoAn\DoAn\QuanLyBanHangDAL\obj\Debug\QuanLyBanHangDAL.csproj.CoreCompileInputs.cache
+E:\NamHoc_2023-2024\Lap_Trinh_Tren_Moi_Truong_Window\DoAn\DoAn\QuanLyBanHangDAL\obj\Debug\QuanLyBa.AEF37AE3.Up2Date
+E:\NamHoc_2023-2024\Lap_Trinh_Tren_Moi_Truong_Window\DoAn\DoAn\QuanLyBanHangDAL\obj\Debug\QuanLyBanHangDAL.dll
+E:\NamHoc_2023-2024\Lap_Trinh_Tren_Moi_Truong_Window\DoAn\DoAn\QuanLyBanHangDAL\obj\Debug\QuanLyBanHangDAL.pdb

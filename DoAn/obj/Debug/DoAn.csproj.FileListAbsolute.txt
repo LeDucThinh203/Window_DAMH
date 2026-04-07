@@ -1,0 +1,17 @@
+E:\NamHoc_2023-2024\Lap_Trinh_Tren_Moi_Truong_Window\DoAn\DoAn\DoAn\bin\Debug\DoAn.exe.config
+E:\NamHoc_2023-2024\Lap_Trinh_Tren_Moi_Truong_Window\DoAn\DoAn\DoAn\bin\Debug\DoAn.exe
+E:\NamHoc_2023-2024\Lap_Trinh_Tren_Moi_Truong_Window\DoAn\DoAn\DoAn\bin\Debug\DoAn.pdb
+E:\NamHoc_2023-2024\Lap_Trinh_Tren_Moi_Truong_Window\DoAn\DoAn\DoAn\bin\Debug\QuanLyBanHangBus.dll
+E:\NamHoc_2023-2024\Lap_Trinh_Tren_Moi_Truong_Window\DoAn\DoAn\DoAn\bin\Debug\QuanLyBanHangDAL.dll
+E:\NamHoc_2023-2024\Lap_Trinh_Tren_Moi_Truong_Window\DoAn\DoAn\DoAn\bin\Debug\QuanLyBanHangEntity.dll
+E:\NamHoc_2023-2024\Lap_Trinh_Tren_Moi_Truong_Window\DoAn\DoAn\DoAn\bin\Debug\QuanLyBanHangBus.pdb
+E:\NamHoc_2023-2024\Lap_Trinh_Tren_Moi_Truong_Window\DoAn\DoAn\DoAn\bin\Debug\QuanLyBanHangDAL.pdb
+E:\NamHoc_2023-2024\Lap_Trinh_Tren_Moi_Truong_Window\DoAn\DoAn\DoAn\bin\Debug\QuanLyBanHangEntity.pdb
+E:\NamHoc_2023-2024\Lap_Trinh_Tren_Moi_Truong_Window\DoAn\DoAn\DoAn\obj\Debug\DoAn.csproj.AssemblyReference.cache
+E:\NamHoc_2023-2024\Lap_Trinh_Tren_Moi_Truong_Window\DoAn\DoAn\DoAn\obj\Debug\DoAn.frmKhachHang.resources
+E:\NamHoc_2023-2024\Lap_Trinh_Tren_Moi_Truong_Window\DoAn\DoAn\DoAn\obj\Debug\DoAn.Properties.Resources.resources
+E:\NamHoc_2023-2024\Lap_Trinh_Tren_Moi_Truong_Window\DoAn\DoAn\DoAn\obj\Debug\DoAn.csproj.GenerateResource.cache
+E:\NamHoc_2023-2024\Lap_Trinh_Tren_Moi_Truong_Window\DoAn\DoAn\DoAn\obj\Debug\DoAn.csproj.CoreCompileInputs.cache
+E:\NamHoc_2023-2024\Lap_Trinh_Tren_Moi_Truong_Window\DoAn\DoAn\DoAn\obj\Debug\DoAn.csproj.Up2Date
+E:\NamHoc_2023-2024\Lap_Trinh_Tren_Moi_Truong_Window\DoAn\DoAn\DoAn\obj\Debug\DoAn.exe
+E:\NamHoc_2023-2024\Lap_Trinh_Tren_Moi_Truong_Window\DoAn\DoAn\DoAn\obj\Debug\DoAn.pdb

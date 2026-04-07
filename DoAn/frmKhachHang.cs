@@ -1,0 +1,169 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+using QuanLyBanHangBus;
+using QuanLyBanHangEntity;
+using QuanLyBanHangDAL;
+
+namespace DoAn
+{
+    public partial class frmKhachHang : Form
+    {
+        public frmKhachHang()
+        {
+            InitializeComponent();
+        }
+        Bus_KhachHang bus = new Bus_KhachHang();
+        EC_KhachHang ec = new EC_KhachHang();
+        bool themmoi;
+        void KhoaDieuKhien()
+        {
+            txtMa.Enabled = false;
+            txtTen.Enabled = false;
+            txtDC.Enabled = false;
+            txtDt.Enabled = false;
+            cbLoai.Enabled = false;
+
+            btnThem.Enabled = true;
+            btnLuu.Enabled = false;
+            btnSua.Enabled = true;
+            btnXoa.Enabled = true;
+        }
+        void MoDieuKhien()
+        {
+            txtMa.Enabled = true;
+            txtTen.Enabled = true;
+            txtDC.Enabled = true;
+            txtDt.Enabled = true;
+            cbLoai.Enabled = true
+                ;
+            btnThem.Enabled = false;
+            btnLuu.Enabled = true;
+            btnSua.Enabled = false;
+            btnXoa.Enabled = false;
+        }
+        void SetNull()
+        {
+            txtMa.Text = "";
+            txtTen.Text = "";
+            txtDC.Text = "";
+            txtDt.Text = "";
+            cbLoai.Text = "Khách Lẻ";
+        }
+        void HienThi(string where)
+        {
+            msds.DataSource = bus.TaoBang(where);
+        }
+        private void frmKhachHang_Load(object sender, EventArgs e)
+        {
+            KhoaDieuKhien();
+            HienThi("");
+        }
+
+        private void btnThem_Click(object sender, EventArgs e)
+        {
+            MoDieuKhien();
+            SetNull();
+            themmoi = true;
+        }
+
+        private void btnSua_Click(object sender, EventArgs e)
+        {
+            MoDieuKhien();
+            txtMa.Enabled=false;
+            themmoi = false;
+        }
+
+        private void btnXoa_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                ec.MaKh = txtMa.Text;
+                bus.XoaDuLieu(ec);
+                MessageBox.Show("Đã xóa thành công");
+                KhoaDieuKhien();
+                SetNull();
+                HienThi("");
+            }
+            catch
+            {
+                MessageBox.Show("Lỗi Không Thể Xóa");
+            }
+        }
+
+        private void btnLuu_Click(object sender, EventArgs e)
+        {
+            if(txtMa.Text == "" ||  txtTen.Text =="")
+            {
+                MessageBox.Show("Xin mời nhập đầy đủ thông tin");
+                return;
+            }
+            if (themmoi == true)
+            {
+                try
+                {
+                    ec.MaKh = txtMa.Text;
+                    ec.TenKH = txtTen.Text;
+                    ec.DiaChi = txtDC.Text;
+                    ec.DienThoai = txtDt.Text;
+                    ec.MaLoai = cbLoai.Text;
+                    ec.TinhTrang = "true";
+                    bus.ThemDuLieu(ec);
+                    MessageBox.Show("Đã thêm mới thành công");
+                   
+                }
+                catch
+                {
+                    MessageBox.Show("Lỗi");
+                    return;
+                }
+            }
+            else
+            {
+                try
+                {
+                    ec.MaKh = txtMa.Text;
+                    ec.TenKH = txtTen.Text;
+                    ec.DiaChi = txtDC.Text;
+                    ec.DienThoai = txtDt.Text;
+                    ec.MaLoai = cbLoai.Text;
+                    ec.TinhTrang = "true";
+                    bus.SuaDuLieu(ec);
+                    MessageBox.Show("Đã sửa thành công");
+                  
+                }
+                catch
+                {
+                    MessageBox.Show("Lỗi");
+                    return;
+                }
+            }
+            SetNull();
+            KhoaDieuKhien();
+            HienThi("");
+        }
+
+        private void msds_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            KhoaDieuKhien();
+            try
+            {
+               
+                txtMa.Text = msds.Rows[e.RowIndex].Cells[0].Value.ToString();
+                txtTen.Text = msds.Rows[e.RowIndex].Cells[1].Value.ToString();
+                cbLoai.Text = msds.Rows[e.RowIndex].Cells[2].Value.ToString();
+                txtDC.Text = msds.Rows[e.RowIndex].Cells[3].Value.ToString();
+                txtDt.Text = msds.Rows[e.RowIndex].Cells[4].Value.ToString();
+            }
+            catch { 
+
+            }
+        }
+    }
+}
