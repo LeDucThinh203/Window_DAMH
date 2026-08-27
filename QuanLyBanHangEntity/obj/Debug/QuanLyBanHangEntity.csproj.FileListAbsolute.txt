@@ -1,6 +1,10 @@
-E:\NamHoc_2023-2024\Lap_Trinh_Tren_Moi_Truong_Window\DoAn\DoAn\QuanLyBanHangEntity\bin\Debug\QuanLyBanHangEntity.pdb
-E:\NamHoc_2023-2024\Lap_Trinh_Tren_Moi_Truong_Window\DoAn\DoAn\QuanLyBanHangEntity\obj\Debug\QuanLyBanHangEntity.csproj.AssemblyReference.cache
-E:\NamHoc_2023-2024\Lap_Trinh_Tren_Moi_Truong_Window\DoAn\DoAn\QuanLyBanHangEntity\obj\Debug\QuanLyBanHangEntity.csproj.CoreCompileInputs.cache
-E:\NamHoc_2023-2024\Lap_Trinh_Tren_Moi_Truong_Window\DoAn\DoAn\QuanLyBanHangEntity\obj\Debug\QuanLyBanHangEntity.dll
-E:\NamHoc_2023-2024\Lap_Trinh_Tren_Moi_Truong_Window\DoAn\DoAn\QuanLyBanHangEntity\obj\Debug\QuanLyBanHangEntity.pdb
-E:\NamHoc_2023-2024\Lap_Trinh_Tren_Moi_Truong_Window\DoAn\DoAn\QuanLyBanHangEntity\obj\Debug\QuanLyBa.6CC38B38.Up2Date
+E:\NamHoc_2023-2024\Lap_Trinh_Tren_Moi_Truong_Window\DAMH_FINAl\Window_DAMH\QuanLyBanHangEntity\bin\Debug\QuanLyBanHangEntity.dll
+E:\NamHoc_2023-2024\Lap_Trinh_Tren_Moi_Truong_Window\DAMH_FINAl\Window_DAMH\QuanLyBanHangEntity\bin\Debug\QuanLyBanHangEntity.pdb
+E:\NamHoc_2023-2024\Lap_Trinh_Tren_Moi_Truong_Window\DAMH_FINAl\Window_DAMH\QuanLyBanHangEntity\bin\Debug\mscorlib.dll
+E:\NamHoc_2023-2024\Lap_Trinh_Tren_Moi_Truong_Window\DAMH_FINAl\Window_DAMH\QuanLyBanHangEntity\bin\Debug\normidna.nlp
+E:\NamHoc_2023-2024\Lap_Trinh_Tren_Moi_Truong_Window\DAMH_FINAl\Window_DAMH\QuanLyBanHangEntity\bin\Debug\normnfc.nlp
+E:\NamHoc_2023-2024\Lap_Trinh_Tren_Moi_Truong_Window\DAMH_FINAl\Window_DAMH\QuanLyBanHangEntity\bin\Debug\normnfd.nlp
+E:\NamHoc_2023-2024\Lap_Trinh_Tren_Moi_Truong_Window\DAMH_FINAl\Window_DAMH\QuanLyBanHangEntity\bin\Debug\normnfkc.nlp
+E:\NamHoc_2023-2024\Lap_Trinh_Tren_Moi_Truong_Window\DAMH_FINAl\Window_DAMH\QuanLyBanHangEntity\bin\Debug\normnfkd.nlp
+E:\NamHoc_2023-2024\Lap_Trinh_Tren_Moi_Truong_Window\DAMH_FINAl\Window_DAMH\QuanLyBanHangEntity\obj\Debug\QuanLyBanHangEntity.dll
+E:\NamHoc_2023-2024\Lap_Trinh_Tren_Moi_Truong_Window\DAMH_FINAl\Window_DAMH\QuanLyBanHangEntity\obj\Debug\QuanLyBanHangEntity.pdb

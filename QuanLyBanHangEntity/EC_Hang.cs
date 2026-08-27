@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -17,13 +17,13 @@ namespace QuanLyBanHangEntity
         private string _SLCon;
         private string _HinhAnh;
 
-        public string MaHang { get => _MaHang; set => _MaHang = value; }
-        public string TenHang { get => _TenHang; set => _TenHang = value; }
-        public string DVT { get => _DVT; set => _DVT = value; }
-        public string DonGiaHang { get => _DonGiaHang; set => _DonGiaHang = value; }
-        public string NhaSX { get => _NhaSX; set => _NhaSX = value; }
-        public string MoTa { get => _MoTa; set => _MoTa = value; }
-        public string SLCon { get => _SLCon; set => _SLCon = value; }
-        public string HinhAnh { get => _HinhAnh; set => _HinhAnh = value; }
+        public string MaHang { get { return _MaHang; } set { _MaHang = value; } }
+        public string TenHang { get { return _TenHang; } set { _TenHang = value; } }
+        public string DVT { get { return _DVT; } set { _DVT = value; } }
+        public string DonGiaHang { get { return _DonGiaHang; } set { _DonGiaHang = value; } }
+        public string NhaSX { get { return _NhaSX; } set { _NhaSX = value; } }
+        public string MoTa { get { return _MoTa; } set { _MoTa = value; } }
+        public string SLCon { get { return _SLCon; } set { _SLCon = value; } }
+        public string HinhAnh { get { return _HinhAnh; } set { _HinhAnh = value; } }
     }
 }

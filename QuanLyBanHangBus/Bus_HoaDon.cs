@@ -1,34 +1,45 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using QuanLyBanHangEntity;
 using QuanLyBanHangDAL;
+using System.Data;
+
 namespace QuanLyBanHangBus
 {
-    internal class Bus_HoaDon
+    public class Bus_HoaDon
     {
         SQL_HoaDon sql = new SQL_HoaDon();
+
         public void ThemDuLieu(EC_HoaDon et)
         {
             sql.ThemDuLieu(et);
         }
-        public void ShemDuLieu(EC_HoaDon et)
+        public void SuaDuLieu(EC_HoaDon et)
         {
             sql.SuaDuLieu(et);
         }
         public void XoaDuLieu(EC_HoaDon et)
         {
-            sql.XoaDulieu(et);
+            sql.XoaDuLieu(et);
         }
-        public void LayThongKH(string DieuKien)
+        public DataTable TaoBang(string DieuKien)
         {
-            sql.LayThongKH(DieuKien);
+            return sql.TaoBang(DieuKien);
         }
-        public void LayThongNV(string DieuKien)
+        public DataTable LayThongKH(string DieuKien)
         {
-            sql.LayThongNV(DieuKien);
+            return sql.LayThongKH(DieuKien);
+        }
+        public DataTable LayThongNV(string DieuKien)
+        {
+            return sql.LayThongNV(DieuKien);
+        }
+        public bool KiemTraMaTrung(string ma)
+        {
+            return sql.KiemTraMaTrung(ma);
         }
     }
 }

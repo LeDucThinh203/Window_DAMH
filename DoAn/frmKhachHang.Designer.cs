@@ -1,4 +1,4 @@
-﻿namespace DoAn
+namespace DoAn
 {
     partial class frmKhachHang
     {
@@ -292,8 +292,7 @@
             this.Controls.Add(this.panel1);
             this.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(163)));
             this.Name = "frmKhachHang";
-            this.Text = "                                                                                 " +
-    "Khách Hàng";
+            this.Text = "[BUILD MOI] === QUAN LY KHACH HANG ===";
             this.Load += new System.EventHandler(this.frmKhachHang_Load);
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();

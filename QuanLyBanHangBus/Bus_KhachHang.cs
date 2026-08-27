@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -29,6 +29,10 @@ namespace QuanLyBanHangBus
         public DataTable TaoBang(string DieuKien)
         {
             return sql.TaoBang(DieuKien); 
+        }
+        public bool KiemTraMaTrung(string ma)
+        {
+            return sql.KiemTraMaTrung(ma);
         }
 
     }

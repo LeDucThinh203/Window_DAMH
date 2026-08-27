@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -62,6 +62,7 @@ namespace DoAn
         }
         private void frmKhachHang_Load(object sender, EventArgs e)
         {
+            UIStyle.ApplyCrudForm(this, "QUẢN LÝ KHÁCH HÀNG", btnThem, btnLuu, btnSua, btnXoa, msds);
             KhoaDieuKhien();
             HienThi("");
         }
@@ -91,9 +92,9 @@ namespace DoAn
                 SetNull();
                 HienThi("");
             }
-            catch
+            catch (Exception ex)
             {
-                MessageBox.Show("Lỗi Không Thể Xóa");
+                MessageBox.Show("Lỗi Không Thể Xóa: " + ex.Message);
             }
         }
 
@@ -109,6 +110,7 @@ namespace DoAn
                 try
                 {
                     ec.MaKh = txtMa.Text;
+                    if (bus.KiemTraMaTrung(ec.MaKh)) { MessageBox.Show("Lỗi: Mã Khách Hàng '" + ec.MaKh + "' ĐÃ TỒN TẠI! Vui lòng chọn mã khác."); return; }
                     ec.TenKH = txtTen.Text;
                     ec.DiaChi = txtDC.Text;
                     ec.DienThoai = txtDt.Text;
@@ -118,9 +120,9 @@ namespace DoAn
                     MessageBox.Show("Đã thêm mới thành công");
                    
                 }
-                catch
+                catch (Exception ex)
                 {
-                    MessageBox.Show("Lỗi");
+                    MessageBox.Show("Lỗi: " + ex.Message);
                     return;
                 }
             }
@@ -138,9 +140,9 @@ namespace DoAn
                     MessageBox.Show("Đã sửa thành công");
                   
                 }
-                catch
+                catch (Exception ex)
                 {
-                    MessageBox.Show("Lỗi");
+                    MessageBox.Show("Lỗi: " + ex.Message);
                     return;
                 }
             }

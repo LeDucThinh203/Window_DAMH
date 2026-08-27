@@ -14,7 +14,7 @@ namespace QuanLyBanHangDAL
         public  void MoKetNoi()
         {
             if(KetNoiDB.connect == null)
-                KetNoiDB.connect = new SqlConnection("Data Source=THINH\\MSSQLSERVER01;Initial Catalog=QuanLyBanHang;Integrated Security=True;");
+                KetNoiDB.connect = new SqlConnection("Data Source=THINH\\SQL2025;Initial Catalog=QuanLyBanHang;Integrated Security=True;");
 
             if (KetNoiDB.connect.State!=ConnectionState.Open)
                 KetNoiDB.connect.Open();

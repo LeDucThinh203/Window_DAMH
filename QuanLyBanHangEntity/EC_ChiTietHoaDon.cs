@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -14,10 +14,10 @@ namespace QuanLyBanHangEntity
         private string _DonGia;
         private string _ThanhTien;
 
-        public string MaHD { get => _MaHD; set => _MaHD = value; }
-        public string MaHang { get => _MaHang; set => _MaHang = value; }
-        public string SoLuong { get => _SoLuong; set => _SoLuong = value; }
-        public string DonGia { get => _DonGia; set => _DonGia = value; }
-        public string ThanhTien { get => _ThanhTien; set => _ThanhTien = value; }
+        public string MaHD { get { return _MaHD; } set { _MaHD = value; } }
+        public string MaHang { get { return _MaHang; } set { _MaHang = value; } }
+        public string SoLuong { get { return _SoLuong; } set { _SoLuong = value; } }
+        public string DonGia { get { return _DonGia; } set { _DonGia = value; } }
+        public string ThanhTien { get { return _ThanhTien; } set { _ThanhTien = value; } }
     }
 }
