@@ -19,6 +19,7 @@ namespace DoAn
 
         public string TenNV_DangNhap = "";
         public string Quyen_DangNhap = "NhanVien";  // mặc định là Nhân Viên
+        public string HinhAnh_DangNhap = "";        // đường dẫn ảnh nhân viên đăng nhập
 
         private void frmMain_Load(object sender, EventArgs e)
         {
@@ -29,14 +30,71 @@ namespace DoAn
                 lblXinChao.Text = "Xin chào, Bạn!";
             lblThoiGian.Text = "Hôm nay: " + DateTime.Now.ToString("dddd, dd/MM/yyyy HH:mm:ss");
 
+            // === HIỂN THỊ AVATAR ===
+            try
+            {
+                Image imgAvatar = null;
+                if (!string.IsNullOrEmpty(HinhAnh_DangNhap))
+                {
+                    string fullPath = HinhAnh_DangNhap.Trim();
+                    if (!System.IO.Path.IsPathRooted(fullPath))
+                        fullPath = System.IO.Path.Combine(Application.StartupPath, fullPath);
+                    if (System.IO.File.Exists(fullPath))
+                        imgAvatar = Image.FromFile(fullPath);
+                }
+                if (imgAvatar != null)
+                {
+                    pbAvatar.Image = imgAvatar;
+                    pbAvatar.Visible = true;
+                }
+                else
+                {
+                    // Hiện placeholder chữ cái đầu tên
+                    pbAvatar.Image = TaoAvatarChuCai(TenNV_DangNhap);
+                    pbAvatar.Visible = true;
+                }
+            }
+            catch
+            {
+                pbAvatar.Image = TaoAvatarChuCai(TenNV_DangNhap);
+                pbAvatar.Visible = true;
+            }
+
             // === PHÂN QUYỀN: CHỈ ADMIN MỚI ĐƯỢC XEM QUẢN LÝ NHÂN VIÊN ===
             if (!string.Equals(Quyen_DangNhap, "Admin", StringComparison.OrdinalIgnoreCase))
             {
-                // Ẩn nút Quản Lý Nhân Viên trên Sidebar
                 if (btnNhanVien != null) btnNhanVien.Visible = false;
-                // Ẩn thẻ chức năng NHÂN VIÊN trong Dashboard
                 if (pnlCTNV != null) pnlCTNV.Visible = false;
             }
+        }
+
+        // Tạo ảnh placeholder hình vuông với chữ cái đầu tên nhân viên
+        private Image TaoAvatarChuCai(string tenNV)
+        {
+            int size = 64;
+            Bitmap bmp = new Bitmap(size, size);
+            using (Graphics g = Graphics.FromImage(bmp))
+            {
+                // Nền xanh đậm
+                g.Clear(Color.FromArgb(41, 128, 185));
+                // Chữ cái đầu
+                string chu = "?";
+                if (!string.IsNullOrEmpty(tenNV))
+                {
+                    // Lấy chữ cái đầu của từ đầu tiên và từ cuối cùng
+                    string[] parts = tenNV.Trim().Split(new char[]{' '}, StringSplitOptions.RemoveEmptyEntries);
+                    if (parts.Length >= 2)
+                        chu = (parts[0][0].ToString() + parts[parts.Length - 1][0].ToString()).ToUpper();
+                    else if (parts.Length == 1)
+                        chu = parts[0][0].ToString().ToUpper();
+                }
+                using (Font f = new Font("Segoe UI", 20F, FontStyle.Bold))
+                using (StringFormat sf = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center })
+                {
+                    g.DrawString(chu, f, Brushes.White, new RectangleF(0, 0, size, size), sf);
+                }
+            }
+            return bmp;
         }
 
         private void timer1_Tick(object sender, EventArgs e)

@@ -12,7 +12,7 @@ namespace QuanLyBanHangEntity
         private string _TenNV;
         private string _DiaChi;
         private string _DienThoai;
-        private byte _HinhAnh;
+        private string _HinhAnh;
         private string _TenDN;
         private string _MatKhau;
         private string _TinhTrang;
@@ -24,7 +24,7 @@ namespace QuanLyBanHangEntity
       
         public string TenDN { get { return _TenDN; } set { _TenDN = value; } }
         public string MatKhau { get { return _MatKhau; } set { _MatKhau = value; } }
-        public byte HinhAnh { get { return _HinhAnh; } set { _HinhAnh = value; } }
+        public string HinhAnh { get { return _HinhAnh; } set { _HinhAnh = value; } }
         public string TinhTrang { get { return _TinhTrang; } set { _TinhTrang = value; } }
     }
 }

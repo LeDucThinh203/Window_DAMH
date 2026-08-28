@@ -20,6 +20,13 @@ namespace DoAn
 
         Bus_NhanVien busNV = new Bus_NhanVien();
 
+        bool NhanVienBiKhoa(string tinhTrang)
+        {
+            if (tinhTrang == null) return false;
+            string s = tinhTrang.Trim().ToLower();
+            return (s == "false" || s == "0" || s == "ngưng hoạt động" || s == "ngung hoat dong");
+        }
+
         private void btnDangNhap_Click(object sender, EventArgs e)
         {
             if (txtTenDN.Text == "" || txtMatKhau.Text == "")
@@ -34,12 +41,15 @@ namespace DoAn
                 string mk_nhap = txtMatKhau.Text;
                 string quyen = "NhanVien";
                 string tenNV = "";
+                string hinhAnh = "";
+                bool dangNhapAdminHardcoded = false;
 
                 // === FALLBACK 1: HARDCODE TÀI KHOẢN ADMIN (đảm bảo dù user chưa run SQL insert cũng đăng nhập được) ===
                 if (string.Equals(tenDN_nhap, "admin", StringComparison.OrdinalIgnoreCase) && mk_nhap == "123456")
                 {
                     quyen = "Admin";
                     tenNV = "Quản Trị Viên Hệ Thống";
+                    dangNhapAdminHardcoded = true;
                 }
                 else
                 {
@@ -49,10 +59,32 @@ namespace DoAn
                     {
                         tenNV = dt.Rows[0]["TenNV"].ToString();
                         string tenDN_db = dt.Rows[0]["TenDN"].ToString();
+                        // Lấy đường dẫn ảnh
+                        hinhAnh = dt.Columns.Contains("HinhAnh") && dt.Rows[0]["HinhAnh"] != DBNull.Value
+                            ? dt.Rows[0]["HinhAnh"].ToString() : "";
                         if (string.Equals(tenDN_db, "admin", StringComparison.OrdinalIgnoreCase))
+                        {
                             quyen = "Admin";
+                        }
                         else
+                        {
                             quyen = "NhanVien";
+                            // === CHỈ KIỂM TRA TÌNH TRẠNG KHÓA VỚI NHÂN VIÊN THƯỜNG (admin DB vẫn cho qua để tránh khóa nhầm) ===
+                            string tinhTrang = "";
+                            try
+                            {
+                                if (dt.Columns.Contains("TinhTrang") && dt.Rows[0]["TinhTrang"] != null)
+                                    tinhTrang = dt.Rows[0]["TinhTrang"].ToString();
+                            }
+                            catch { }
+                            if (NhanVienBiKhoa(tinhTrang))
+                            {
+                                MessageBox.Show("Tài khoản đã bị khóa, vui lòng liên hệ quản trị viên", "Tài khoản bị khóa", MessageBoxButtons.OK, MessageBoxIcon.Stop);
+                                txtMatKhau.Focus();
+                                txtMatKhau.SelectAll();
+                                return;
+                            }
+                        }
                     }
                     else
                     {
@@ -62,12 +94,18 @@ namespace DoAn
                         return;
                     }
                 }
+                // === LAST LINE DEFENSE: nếu tài khoản có dạng admin thì luôn cho qua dù gì (tránh trường hợp khóa nhầm admin từ DB) ===
+                if (!dangNhapAdminHardcoded && quyen == "Admin")
+                {
+                    // admin login từ DB, luôn bỏ qua khóa
+                }
 
                 MessageBox.Show("Đăng nhập thành công! Xin chào " + tenNV + " (" + quyen + ")", "Thông Báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                 frmMain f = new frmMain();
                 f.TenNV_DangNhap = tenNV;
-                f.Quyen_DangNhap = quyen;   // truyền quyền qua MainForm
+                f.Quyen_DangNhap = quyen;
+                f.HinhAnh_DangNhap = hinhAnh;
                 this.Hide();
                 f.ShowDialog(this);
                 this.Close();

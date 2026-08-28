@@ -13,6 +13,8 @@ namespace QuanLyBanHangBus
     {
         SQL_NhanVien sql = new SQL_NhanVien();
 
+        public string MigrateCotHinhAnhNhanVien() { return sql.MigrateCotHinhAnhNhanVien(); }
+
         public DataTable DangNhap(string tenDN, string matKhau)
         {
             return sql.DangNhap(tenDN, matKhau);

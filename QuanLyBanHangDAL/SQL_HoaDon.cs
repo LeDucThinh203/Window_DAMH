@@ -32,7 +32,19 @@ namespace QuanLyBanHangDAL
         }
         public DataTable LayThongKH(String DieuKien)
         {
-            return cn.GetDataTable("Select MaKH, TenKH from KhachHang " + DieuKien);
+            string whereTT = " (LOWER(ISNULL(TinhTrang,'')) IN (N'true',N'1',N'hoạt động',N'hoat dong') OR TinhTrang IS NULL OR LTRIM(RTRIM(ISNULL(TinhTrang,'')))='') ";
+            string dkFull = "";
+            if (string.IsNullOrEmpty(DieuKien))
+                dkFull = " WHERE " + whereTT;
+            else
+            {
+                string d = DieuKien.Trim();
+                if (d.StartsWith("WHERE", StringComparison.OrdinalIgnoreCase))
+                    dkFull = " " + d + " AND " + whereTT;
+                else
+                    dkFull = " WHERE " + whereTT + " AND (" + d + ") ";
+            }
+            return cn.GetDataTable("Select MaKH, TenKH from KhachHang " + dkFull);
         }
         public DataTable LayThongNV(String DieuKien)
         {

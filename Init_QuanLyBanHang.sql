@@ -62,13 +62,36 @@ BEGIN
         [TenNV] [nvarchar](100) NULL,
         [DiaChi] [nvarchar](200) NULL,
         [DienThoai] [nvarchar](20) NULL,
-        [HinhAnh] [varbinary](max) NULL,
+        [HinhAnh] [nvarchar](500) NULL,
         [TenDN] [nvarchar](50) NULL,
         [MatKhau] [nvarchar](50) NULL,
         [TinhTrang] [nvarchar](50) NULL,
      CONSTRAINT [PK_NhanVien] PRIMARY KEY CLUSTERED ([MaNV] ASC)
     );
     PRINT 'Da tao bang: NhanVien';
+END
+ELSE
+BEGIN
+    -- === MIGRATION (chạy nếu bảng đã tồn tại): đổi cột HinhAnh từ VARBINARY/IMAGE sang NVARCHAR(500) ===
+    IF EXISTS (
+        SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+        WHERE TABLE_NAME='NhanVien' AND COLUMN_NAME='HinhAnh'
+          AND DATA_TYPE IN ('varbinary','binary','image')
+    )
+    BEGIN
+        BEGIN TRY
+            ALTER TABLE NhanVien ALTER COLUMN HinhAnh NVARCHAR(500) NULL;
+            PRINT 'Da MIGRATE: NhanVien.HinhAnh => NVARCHAR(500)';
+        END TRY
+        BEGIN CATCH
+            PRINT 'LOI migrate cot NhanVien.HinhAnh: ' + ERROR_MESSAGE();
+        END CATCH
+    END
+    IF NOT EXISTS (SELECT * FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME='NhanVien' AND COLUMN_NAME='HinhAnh')
+    BEGIN
+        ALTER TABLE NhanVien ADD HinhAnh NVARCHAR(500) NULL;
+        PRINT 'Da them cot HinhAnh (NVARCHAR(500)) vao bang NhanVien';
+    END
 END
 GO
 

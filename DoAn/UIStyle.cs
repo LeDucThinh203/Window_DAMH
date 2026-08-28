@@ -54,6 +54,12 @@ namespace DoAn
             try { b.Padding = new Padding(12, 6, 12, 6); } catch { }
             try
             {
+                // === LƯU LUÔN MÀU NORMAL VÀO HASHTABLE (fix bug hashtable trống khi nút Enabled từ đầu) ===
+                if (!_btnBackNormal.ContainsKey(b)) _btnBackNormal[b] = back;
+                else _btnBackNormal[b] = back;
+                if (!_btnForeNormal.ContainsKey(b)) _btnForeNormal[b] = fore;
+                else _btnForeNormal[b] = fore;
+
                 // === BẮT EVENT THAY ĐỔI ENABLED = ĐỔI MÀU NGAY LẬP TỨC (TĂNG TƯƠNG PHẢN RÕ) ===
                 b.EnabledChanged -= new EventHandler(OnButtonEnabledChanged);
                 b.EnabledChanged += new EventHandler(OnButtonEnabledChanged);
@@ -64,6 +70,12 @@ namespace DoAn
                 b.MouseLeave += new EventHandler(OnButtonMouseLeave);
                 // Set màu ban đầu theo state Enabled
                 OnButtonEnabledChanged(b, EventArgs.Empty);
+                // === BẢO MẬT CUỐI CÙNG: nếu Enabled thì GÁN LẠI MÀU (đảm bảo không bị state cũ ghi đè mất chữ) ===
+                if (b.Enabled)
+                {
+                    b.BackColor = back;
+                    b.ForeColor = fore;
+                }
             }
             catch { }
         }
@@ -299,15 +311,15 @@ namespace DoAn
                 f.MinimizeBox = true;
                 CenterForm(f);
 
-                // 2. Buttons CRUD
+                // 2. Buttons CRUD - HARDCODE TEXT luôn (không chỉ Replace) để đảm bảo chữ luôn hiện
                 StyleButton(btnThem, ColorInfo, Color.White);
-                if (btnThem != null) btnThem.Text = btnThem.Text.Replace("Thêm Mới", "THÊM MỚI").Replace("Thêm mới", "THÊM MỚI");
+                if (btnThem != null) btnThem.Text = "THÊM";
                 StyleButton(btnLuu, ColorSuccess, Color.White);
-                if (btnLuu != null) btnLuu.Text = btnLuu.Text.Replace("Lưu", "LƯU");
+                if (btnLuu != null) btnLuu.Text = "LƯU";
                 StyleButton(btnSua, ColorWarning, Color.White);
-                if (btnSua != null) btnSua.Text = btnSua.Text.Replace("Sửa", "SỬA");
+                if (btnSua != null) btnSua.Text = "SỬA";
                 StyleButton(btnXoa, ColorDanger, Color.White);
-                if (btnXoa != null) btnXoa.Text = btnXoa.Text.Replace("Xóa", "XÓA");
+                if (btnXoa != null) btnXoa.Text = "XÓA";
 
                 // 3. Grid
                 StyleGrid(grid);
@@ -338,7 +350,8 @@ namespace DoAn
                             {
                                 Button bb = (Button)c;
                                 if (bb != btnThem && bb != btnLuu && bb != btnSua && bb != btnXoa &&
-                                    !(bb.Name == "btnThem" || bb.Name == "btnLuu" || bb.Name == "btnSua" || bb.Name == "btnXoa"))
+                                    !(bb.Name == "btnThem" || bb.Name == "btnLuu" || bb.Name == "btnSua" || bb.Name == "btnXoa") &&
+                                    !(bb.Name == "btnChonAnh" || bb.Name == "btnXoaAnh"))
                                 {
                                     StyleButton(bb, ColorPrimary, Color.White);
                                 }
@@ -383,6 +396,24 @@ namespace DoAn
 
                 // 6. Final Center safety (after UI rendered)
                 try { f.BeginInvoke(new MethodInvoker(delegate { CenterForm(f); })); } catch { }
+
+                // 7. BẢO MẬT CUỐI CÙNG - Re-apply StyleButton + Text 4 nút CRUD sau khi mọi thứ render xong
+                //    Fix lỗi chữ SỬA / XÓA bị ẩn do state event race-condition
+                try
+                {
+                    f.BeginInvoke(new MethodInvoker(delegate
+                    {
+                        try
+                        {
+                            if (btnThem != null) { StyleButton(btnThem, ColorInfo, Color.White); btnThem.Text = "THÊM"; if (btnThem.Enabled) { btnThem.BackColor = ColorInfo; btnThem.ForeColor = Color.White; } }
+                            if (btnLuu != null) { StyleButton(btnLuu, ColorSuccess, Color.White); btnLuu.Text = "LƯU"; if (btnLuu.Enabled) { btnLuu.BackColor = ColorSuccess; btnLuu.ForeColor = Color.White; } }
+                            if (btnSua != null) { StyleButton(btnSua, ColorWarning, Color.White); btnSua.Text = "SỬA"; if (btnSua.Enabled) { btnSua.BackColor = ColorWarning; btnSua.ForeColor = Color.White; } }
+                            if (btnXoa != null) { StyleButton(btnXoa, ColorDanger, Color.White); btnXoa.Text = "XÓA"; if (btnXoa.Enabled) { btnXoa.BackColor = ColorDanger; btnXoa.ForeColor = Color.White; } }
+                        }
+                        catch { }
+                    }));
+                }
+                catch { }
             }
             catch { }
         }

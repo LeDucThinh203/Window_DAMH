@@ -29,6 +29,7 @@ namespace DoAn
             txtDC.Enabled = false;
             txtDt.Enabled = false;
             cbLoai.Enabled = false;
+            cbTinhTrang.Enabled = false;
 
             btnThem.Enabled = true;
             btnLuu.Enabled = false;
@@ -41,8 +42,8 @@ namespace DoAn
             txtTen.Enabled = true;
             txtDC.Enabled = true;
             txtDt.Enabled = true;
-            cbLoai.Enabled = true
-                ;
+            cbLoai.Enabled = true;
+            cbTinhTrang.Enabled = true;
             btnThem.Enabled = false;
             btnLuu.Enabled = true;
             btnSua.Enabled = false;
@@ -55,13 +56,34 @@ namespace DoAn
             txtDC.Text = "";
             txtDt.Text = "";
             cbLoai.Text = "Khách Lẻ";
+            cbTinhTrang.Text = "Hoạt động";
         }
         void HienThi(string where)
         {
             msds.DataSource = bus.TaoBang(where);
         }
+        string ChuyenTinhTrangSangText(string tt)
+        {
+            if (tt == null || tt.Trim() == "") return "Hoạt động";
+            string s = tt.Trim().ToLower();
+            if (s == "true" || s == "1" || s == "hoạt động" || s == "hoat dong") return "Hoạt động";
+            if (s == "false" || s == "0" || s == "ngưng hoạt động" || s == "ngung hoat dong") return "Ngưng hoạt động";
+            return tt;
+        }
+        string ChuyenTextThanhTinhTrang(string text)
+        {
+            if (text == "Hoạt động") return "Hoạt động";
+            if (text == "Ngưng hoạt động") return "Ngưng hoạt động";
+            return text;
+        }
         private void frmKhachHang_Load(object sender, EventArgs e)
         {
+            cbTinhTrang.DropDownStyle = ComboBoxStyle.DropDownList;
+            if (cbTinhTrang.Items.Count == 0)
+            {
+                cbTinhTrang.Items.Add("Hoạt động");
+                cbTinhTrang.Items.Add("Ngưng hoạt động");
+            }
             UIStyle.ApplyCrudForm(this, "QUẢN LÝ KHÁCH HÀNG", btnThem, btnLuu, btnSua, btnXoa, msds);
             KhoaDieuKhien();
             HienThi("");
@@ -115,7 +137,7 @@ namespace DoAn
                     ec.DiaChi = txtDC.Text;
                     ec.DienThoai = txtDt.Text;
                     ec.MaLoai = cbLoai.Text;
-                    ec.TinhTrang = "true";
+                    ec.TinhTrang = cbTinhTrang.Text;
                     bus.ThemDuLieu(ec);
                     MessageBox.Show("Đã thêm mới thành công");
                    
@@ -135,7 +157,7 @@ namespace DoAn
                     ec.DiaChi = txtDC.Text;
                     ec.DienThoai = txtDt.Text;
                     ec.MaLoai = cbLoai.Text;
-                    ec.TinhTrang = "true";
+                    ec.TinhTrang = cbTinhTrang.Text;
                     bus.SuaDuLieu(ec);
                     MessageBox.Show("Đã sửa thành công");
                   
@@ -162,10 +184,24 @@ namespace DoAn
                 cbLoai.Text = msds.Rows[e.RowIndex].Cells[2].Value.ToString();
                 txtDC.Text = msds.Rows[e.RowIndex].Cells[3].Value.ToString();
                 txtDt.Text = msds.Rows[e.RowIndex].Cells[4].Value.ToString();
+                string tt = msds.Rows[e.RowIndex].Cells[5].Value == null ? "" : msds.Rows[e.RowIndex].Cells[5].Value.ToString();
+                cbTinhTrang.Text = ChuyenTinhTrangSangText(tt);
             }
             catch { 
 
             }
+        }
+        private void msds_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
+        {
+            try
+            {
+                if (e.ColumnIndex == 5 && e.Value != null)
+                {
+                    e.Value = ChuyenTinhTrangSangText(e.Value.ToString());
+                    e.FormattingApplied = true;
+                }
+            }
+            catch { }
         }
     }
 }

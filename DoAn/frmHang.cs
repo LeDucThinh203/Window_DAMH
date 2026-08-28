@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -21,19 +22,158 @@ namespace DoAn
 
         string S(object o) { return o == null ? "" : o.ToString(); }
 
+        string ImagesDir()
+        {
+            try
+            {
+                string d = Path.Combine(Application.StartupPath, "images");
+                if (!Directory.Exists(d)) Directory.CreateDirectory(d);
+                return d;
+            }
+            catch { return Application.StartupPath; }
+        }
+
+        string SafeFileName(string name)
+        {
+            if (string.IsNullOrEmpty(name)) return "";
+            foreach (char c in Path.GetInvalidFileNameChars()) name = name.Replace(c, '_');
+            name = name.Replace(" ", "_");
+            return name;
+        }
+
+        Image LoadImageSafe(string path)
+        {
+            try
+            {
+                if (!File.Exists(path)) return null;
+                using (FileStream fs = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
+                {
+                    return Image.FromStream(fs);
+                }
+            }
+            catch { return null; }
+        }
+
+        string FindImagePath(string tenAnh)
+        {
+            try
+            {
+                string dir = ImagesDir();
+                tenAnh = S(tenAnh).Trim();
+                if (string.IsNullOrEmpty(tenAnh)) return "";
+                if (Path.IsPathRooted(tenAnh) && File.Exists(tenAnh)) return tenAnh;
+                string p1 = Path.Combine(dir, tenAnh);
+                if (File.Exists(p1)) return p1;
+                string[] exts = new string[] { ".jpg", ".jpeg", ".png", ".bmp", ".gif", ".webp", ".tiff" };
+                string nameNoExt = Path.GetFileNameWithoutExtension(tenAnh);
+                if (!string.IsNullOrEmpty(nameNoExt))
+                {
+                    foreach (string ext in exts)
+                    {
+                        string px = Path.Combine(dir, nameNoExt + ext);
+                        if (File.Exists(px)) return px;
+                    }
+                }
+                return "";
+            }
+            catch { return ""; }
+        }
+
+        void HienAnhLenPictureBox()
+        {
+            try
+            {
+                if (picHinhAnh == null) return;
+                string tenAnh = S(txtHinhAnh.Text).Trim();
+                if (string.IsNullOrEmpty(tenAnh))
+                {
+                    if (picHinhAnh.Image != null) { try { picHinhAnh.Image.Dispose(); } catch { } picHinhAnh.Image = null; }
+                    try
+                    {
+                        picHinhAnh.BackColor = Color.FromArgb(248, 249, 250);
+                        if (picHinhAnh.Controls.Count == 0)
+                        {
+                            Label lb = new Label();
+                            lb.Text = "Chưa có ảnh\r\n(Thêm file vào thư mục images)";
+                            lb.Name = "__ph_noimage__";
+                            lb.ForeColor = Color.FromArgb(108, 117, 125);
+                            lb.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+                            lb.AutoSize = false;
+                            lb.Dock = DockStyle.Fill;
+                            lb.TextAlign = ContentAlignment.MiddleCenter;
+                            lb.BackColor = Color.FromArgb(248, 249, 250);
+                            picHinhAnh.Controls.Add(lb);
+                        }
+                    }
+                    catch { }
+                    return;
+                }
+                foreach (Control c in picHinhAnh.Controls) { try { c.Dispose(); } catch { } }
+                try { picHinhAnh.Controls.Clear(); } catch { }
+                string path = FindImagePath(tenAnh);
+                if (string.IsNullOrEmpty(path))
+                {
+                    if (picHinhAnh.Image != null) { try { picHinhAnh.Image.Dispose(); } catch { } picHinhAnh.Image = null; }
+                    try
+                    {
+                        picHinhAnh.BackColor = Color.FromArgb(255, 243, 205);
+                        Label lb = new Label();
+                        lb.Text = "Không tìm thấy file:\r\n" + tenAnh;
+                        lb.Name = "__ph_missing__";
+                        lb.ForeColor = Color.FromArgb(139, 69, 19);
+                        lb.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+                        lb.AutoSize = false;
+                        lb.Dock = DockStyle.Fill;
+                        lb.TextAlign = ContentAlignment.MiddleCenter;
+                        lb.BackColor = Color.FromArgb(255, 243, 205);
+                        picHinhAnh.Controls.Add(lb);
+                    }
+                    catch { }
+                    return;
+                }
+                Image img = LoadImageSafe(path);
+                if (img == null)
+                {
+                    try
+                    {
+                        if (picHinhAnh.Image != null) { picHinhAnh.Image.Dispose(); picHinhAnh.Image = null; }
+                        picHinhAnh.BackColor = Color.FromArgb(248, 215, 218);
+                        Label lb = new Label();
+                        lb.Text = "Lỗi đọc ảnh";
+                        lb.Name = "__ph_err__";
+                        lb.ForeColor = Color.FromArgb(114, 28, 36);
+                        lb.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+                        lb.AutoSize = false; lb.Dock = DockStyle.Fill; lb.TextAlign = ContentAlignment.MiddleCenter;
+                        lb.BackColor = Color.FromArgb(248, 215, 218);
+                        picHinhAnh.Controls.Add(lb);
+                    }
+                    catch { }
+                    return;
+                }
+                if (picHinhAnh.Image != null) { try { picHinhAnh.Image.Dispose(); } catch { } picHinhAnh.Image = null; }
+                try { foreach (Control c in picHinhAnh.Controls) { try { c.Dispose(); } catch { } } picHinhAnh.Controls.Clear(); } catch { }
+                picHinhAnh.BackColor = Color.White;
+                picHinhAnh.Image = img;
+            }
+            catch { }
+        }
+
         void KhoaDieuKhien()
         {
             txtMa.Enabled = txtTen.Enabled = cbDVT.Enabled = txtDonGia.Enabled = cbNhaSX.Enabled = txtMoTa.Enabled = txtSLCon.Enabled = txtHinhAnh.Enabled = false;
+            btnChonAnh.Enabled = false; btnXoaAnh.Enabled = false;
             btnThem.Enabled = true; btnLuu.Enabled = false; btnSua.Enabled = true; btnXoa.Enabled = true;
         }
         void MoDieuKhien()
         {
             txtMa.Enabled = txtTen.Enabled = cbDVT.Enabled = txtDonGia.Enabled = cbNhaSX.Enabled = txtMoTa.Enabled = txtSLCon.Enabled = txtHinhAnh.Enabled = true;
+            btnChonAnh.Enabled = true; btnXoaAnh.Enabled = true;
             btnThem.Enabled = false; btnLuu.Enabled = true; btnSua.Enabled = false; btnXoa.Enabled = false;
         }
         void SetNull()
         {
             txtMa.Text = ""; txtTen.Text = ""; cbDVT.SelectedIndex = -1; txtDonGia.Text = ""; cbNhaSX.SelectedIndex = -1; txtMoTa.Text = ""; txtSLCon.Text = ""; txtHinhAnh.Text = "";
+            HienAnhLenPictureBox();
         }
         void HienThi(string where) { msds.DataSource = bus.TaoBang(where); }
 
@@ -77,6 +217,9 @@ namespace DoAn
             LoadCbDVT();
             LoadCbNhaSX();
 
+            try { if (!Directory.Exists(ImagesDir())) Directory.CreateDirectory(ImagesDir()); } catch { }
+            try { txtHinhAnh.TextChanged += new EventHandler(delegate (object o, EventArgs ea) { HienAnhLenPictureBox(); }); } catch { }
+
             UIStyle.ApplyCrudForm(this, "QUẢN LÝ HÀNG HÓA", btnThem, btnLuu, btnSua, btnXoa, msds);
 
             try { if (cbDVT.DataSource == null || cbDVT.Items.Count == 0) LoadCbDVT(); } catch { }
@@ -103,6 +246,7 @@ namespace DoAn
                                 }
                             }
                         }
+                        HienAnhLenPictureBox();
                     }
                 }
                 catch { }
@@ -110,14 +254,81 @@ namespace DoAn
 
             KhoaDieuKhien();
             HienThi("");
+            HienAnhLenPictureBox();
         }
-        private void btnThem_Click(object sender, EventArgs e) { MoDieuKhien(); SetNull(); themmoi = true; }
-        private void btnSua_Click(object sender, EventArgs e) { MoDieuKhien(); txtMa.Enabled = false; themmoi = false; }
+        private void btnThem_Click(object sender, EventArgs e) { MoDieuKhien(); SetNull(); themmoi = true; try { txtMa.Focus(); } catch { } }
+        private void btnSua_Click(object sender, EventArgs e) { MoDieuKhien(); txtMa.Enabled = false; themmoi = false; try { txtTen.Focus(); } catch { } }
 
         private void btnXoa_Click(object sender, EventArgs e)
         {
             try { ec.MaHang = txtMa.Text; bus.XoaDuLieu(ec); MessageBox.Show("Đã xóa thành công"); KhoaDieuKhien(); SetNull(); HienThi(""); }
             catch (Exception ex) { MessageBox.Show("Lỗi Không Thể Xóa: " + ex.Message); }
+        }
+
+        private void btnChonAnh_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                using (OpenFileDialog ofd = new OpenFileDialog())
+                {
+                    ofd.Title = "Chọn ảnh cho Hàng Hóa";
+                    ofd.Filter = "File ảnh (*.jpg;*.jpeg;*.png;*.bmp;*.gif;*.webp)|*.jpg;*.jpeg;*.png;*.bmp;*.gif;*.webp|Tất cả file (*.*)|*.*";
+                    ofd.Multiselect = false;
+                    ofd.CheckFileExists = true;
+                    if (ofd.ShowDialog(this) != DialogResult.OK) return;
+                    string src = ofd.FileName;
+                    string ext = Path.GetExtension(src) ?? "";
+                    string tenGoc = Path.GetFileNameWithoutExtension(src) ?? "anh";
+                    string ma = S(txtMa.Text).Trim();
+                    string tenMoi;
+                    if (!string.IsNullOrEmpty(ma))
+                    {
+                        tenMoi = SafeFileName(ma) + "_" + SafeFileName(tenGoc) + (ext.ToLower());
+                    }
+                    else
+                    {
+                        tenMoi = SafeFileName(tenGoc) + "_" + DateTime.Now.ToString("HHmmss") + (ext.ToLower());
+                    }
+                    string dst = Path.Combine(ImagesDir(), tenMoi);
+                    int dup = 1;
+                    while (File.Exists(dst) && !string.Equals(src, dst, StringComparison.OrdinalIgnoreCase))
+                    {
+                        string baseN = Path.GetFileNameWithoutExtension(tenMoi);
+                        dst = Path.Combine(ImagesDir(), baseN + "_" + dup + ext);
+                        dup++;
+                    }
+                    if (!string.Equals(src, dst, StringComparison.OrdinalIgnoreCase))
+                    {
+                        try { if (File.Exists(dst)) File.Delete(dst); } catch { }
+                        File.Copy(src, dst, true);
+                    }
+                    txtHinhAnh.Text = Path.GetFileName(dst);
+                    HienAnhLenPictureBox();
+                }
+            }
+            catch (Exception ex) { MessageBox.Show(this, "Lỗi chọn ảnh: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error); }
+        }
+
+        private void btnXoaAnh_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                string tenAnh = S(txtHinhAnh.Text).Trim();
+                if (string.IsNullOrEmpty(tenAnh))
+                {
+                    if (picHinhAnh.Image != null) { try { picHinhAnh.Image.Dispose(); } catch { } picHinhAnh.Image = null; }
+                    HienAnhLenPictureBox();
+                    return;
+                }
+                if (MessageBox.Show(this,
+                    "Bỏ liên kết ảnh '" + tenAnh + "' ?\n\n(Lưu ý: File ảnh trong thư mục images KHÔNG bị xóa, chỉ xóa tên trong ô Hình Ảnh)",
+                    "Xác Nhận",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Question) != DialogResult.Yes) return;
+                txtHinhAnh.Text = "";
+                HienAnhLenPictureBox();
+            }
+            catch { }
         }
 
         private void btnLuu_Click(object sender, EventArgs e)
@@ -166,6 +377,7 @@ namespace DoAn
                 txtMoTa.Text = S(msds.Rows[e.RowIndex].Cells[5].Value);
                 txtSLCon.Text = S(msds.Rows[e.RowIndex].Cells[6].Value);
                 if (msds.Columns.Count > 7) txtHinhAnh.Text = S(msds.Rows[e.RowIndex].Cells[7].Value);
+                HienAnhLenPictureBox();
             }
             catch { }
         }

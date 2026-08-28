@@ -32,12 +32,46 @@ namespace DoAn
         void SetNull() { txtMaHD.Text = ""; txtNgayLap.Text = DateTime.Now.ToString("MM/dd/yyyy"); cbMaKH.SelectedIndex = -1; cbMaNV.SelectedIndex = -1; }
         void HienThi(string where) { msds.DataSource = bus.TaoBang(where); }
 
+        string maKHLuuKhiCellClick = "";
         void LoadCbMaKH()
         {
             try
             {
                 DataTable dt = bus.LayThongKH("");
                 if (dt == null) return;
+
+                string maKhCu = maKHLuuKhiCellClick;
+
+                if (!string.IsNullOrEmpty(maKhCu))
+                {
+                    bool daCo = false;
+                    foreach (DataRow r in dt.Rows)
+                    {
+                        if (r["MaKH"] != null && r["MaKH"].ToString() == maKhCu) { daCo = true; break; }
+                    }
+                    if (!daCo)
+                    {
+                        try
+                        {
+                            DataRow them = dt.NewRow();
+                            DataTable dtOld = bus.LayThongKH(" AND MaKH = N'" + maKhCu.Replace("'", "''") + "' ");
+                            if (dtOld != null && dtOld.Rows.Count > 0)
+                            {
+                                them["MaKH"] = dtOld.Rows[0]["MaKH"];
+                                them["TenKH"] = dtOld.Rows[0]["TenKH"];
+                            }
+                            else
+                            {
+                                them["MaKH"] = maKhCu;
+                                them["TenKH"] = maKhCu;
+                            }
+                            dt.Rows.InsertAt(them, 0);
+                            dt.AcceptChanges();
+                        }
+                        catch { }
+                    }
+                }
+
                 cbMaKH.BeginUpdate();
                 cbMaKH.DataSource = null;
                 cbMaKH.Items.Clear();
@@ -118,10 +152,34 @@ namespace DoAn
                 txtMaHD.Text = msds.Rows[e.RowIndex].Cells[0].Value.ToString();
                 txtNgayLap.Text = msds.Rows[e.RowIndex].Cells[1].Value.ToString();
                 string maKH = (msds.Rows[e.RowIndex].Cells[2].Value != null) ? msds.Rows[e.RowIndex].Cells[2].Value.ToString() : "";
-                if (!string.IsNullOrEmpty(maKH) && cbMaKH.Items.Count > 0)
+                maKHLuuKhiCellClick = maKH;
+                if (!string.IsNullOrEmpty(maKH))
                 {
-                    cbMaKH.SelectedValue = maKH;
-                    if (cbMaKH.SelectedIndex < 0 && cbMaKH.Items.Count > 0) cbMaKH.Text = maKH;
+                    try
+                    {
+                        bool coTrongCb = false;
+                        try
+                        {
+                            if (cbMaKH.Items != null)
+                            {
+                                System.Collections.IEnumerator en = cbMaKH.Items.GetEnumerator();
+                                while (en.MoveNext())
+                                {
+                                    object it = en.Current;
+                                    System.Data.DataRowView rv = it as System.Data.DataRowView;
+                                    if (rv != null && rv.Row != null && rv.Row["MaKH"] != null && rv.Row["MaKH"].ToString() == maKH) { coTrongCb = true; break; }
+                                }
+                            }
+                        }
+                        catch { }
+                        if (!coTrongCb) { LoadCbMaKH(); }
+                    }
+                    catch { }
+                    if (cbMaKH.Items.Count > 0)
+                    {
+                        cbMaKH.SelectedValue = maKH;
+                        if (cbMaKH.SelectedIndex < 0 && cbMaKH.Items.Count > 0) cbMaKH.Text = maKH;
+                    }
                 }
                 string maNV = (msds.Rows[e.RowIndex].Cells[3].Value != null) ? msds.Rows[e.RowIndex].Cells[3].Value.ToString() : "";
                 if (!string.IsNullOrEmpty(maNV) && cbMaNV.Items.Count > 0)

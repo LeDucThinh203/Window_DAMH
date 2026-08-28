@@ -38,9 +38,11 @@ namespace DoAn
             this.txtTen = new System.Windows.Forms.TextBox();
             this.label4 = new System.Windows.Forms.Label();
             this.label5 = new System.Windows.Forms.Label();
+            this.label6 = new System.Windows.Forms.Label();
             this.txtDt = new System.Windows.Forms.TextBox();
             this.txtDC = new System.Windows.Forms.TextBox();
             this.cbLoai = new System.Windows.Forms.ComboBox();
+            this.cbTinhTrang = new System.Windows.Forms.ComboBox();
             this.btnThem = new System.Windows.Forms.Button();
             this.btnLuu = new System.Windows.Forms.Button();
             this.btnSua = new System.Windows.Forms.Button();
@@ -58,6 +60,8 @@ namespace DoAn
             // 
             // panel1
             // 
+            this.panel1.Controls.Add(this.cbTinhTrang);
+            this.panel1.Controls.Add(this.label6);
             this.panel1.Controls.Add(this.cbLoai);
             this.panel1.Controls.Add(this.txtDC);
             this.panel1.Controls.Add(this.txtDt);
@@ -71,7 +75,7 @@ namespace DoAn
             this.panel1.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel1.Location = new System.Drawing.Point(0, 0);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(900, 147);
+            this.panel1.Size = new System.Drawing.Size(1100, 160);
             this.panel1.TabIndex = 0;
             // 
             // panel2
@@ -81,9 +85,9 @@ namespace DoAn
             this.panel2.Controls.Add(this.btnLuu);
             this.panel2.Controls.Add(this.btnThem);
             this.panel2.Dock = System.Windows.Forms.DockStyle.Top;
-            this.panel2.Location = new System.Drawing.Point(0, 147);
+            this.panel2.Location = new System.Drawing.Point(0, 160);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(900, 48);
+            this.panel2.Size = new System.Drawing.Size(1100, 48);
             this.panel2.TabIndex = 1;
             // 
             // msds
@@ -97,13 +101,14 @@ namespace DoAn
             this.Column5,
             this.Column6});
             this.msds.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.msds.Location = new System.Drawing.Point(0, 195);
+            this.msds.Location = new System.Drawing.Point(0, 208);
             this.msds.Name = "msds";
             this.msds.RowHeadersWidth = 51;
             this.msds.RowTemplate.Height = 24;
-            this.msds.Size = new System.Drawing.Size(900, 255);
+            this.msds.Size = new System.Drawing.Size(1100, 292);
             this.msds.TabIndex = 2;
             this.msds.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.msds_CellClick);
+            this.msds.CellFormatting += new System.Windows.Forms.DataGridViewCellFormattingEventHandler(this.msds_CellFormatting);
             // 
             // label1
             // 
@@ -181,6 +186,7 @@ namespace DoAn
             // 
             // cbLoai
             // 
+            this.cbLoai.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cbLoai.FormattingEnabled = true;
             this.cbLoai.Items.AddRange(new object[] {
             "Khách Lẻ ",
@@ -189,6 +195,29 @@ namespace DoAn
             this.cbLoai.Name = "cbLoai";
             this.cbLoai.Size = new System.Drawing.Size(150, 24);
             this.cbLoai.TabIndex = 5;
+            // 
+            // label6
+            // 
+            this.label6.AutoSize = true;
+            this.label6.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(163)));
+            this.label6.Location = new System.Drawing.Point(880, 25);
+            this.label6.Name = "label6";
+            this.label6.Size = new System.Drawing.Size(94, 16);
+            this.label6.TabIndex = 12;
+            this.label6.Text = "Tình Trạng:";
+            // 
+            // cbTinhTrang
+            // 
+            this.cbTinhTrang.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cbTinhTrang.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
+            this.cbTinhTrang.FormattingEnabled = true;
+            this.cbTinhTrang.Items.AddRange(new object[] {
+            "Hoạt động",
+            "Ngưng hoạt động"});
+            this.cbTinhTrang.Location = new System.Drawing.Point(990, 22);
+            this.cbTinhTrang.Name = "cbTinhTrang";
+            this.cbTinhTrang.Size = new System.Drawing.Size(100, 26);
+            this.cbTinhTrang.TabIndex = 13;
             // 
             // btnThem
             // 
@@ -286,7 +315,7 @@ namespace DoAn
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(900, 450);
+            this.ClientSize = new System.Drawing.Size(1100, 500);
             this.Controls.Add(this.msds);
             this.Controls.Add(this.panel2);
             this.Controls.Add(this.panel1);
@@ -314,7 +343,9 @@ namespace DoAn
         private System.Windows.Forms.DataGridView msds;
         private System.Windows.Forms.Label label5;
         private System.Windows.Forms.Label label4;
+        private System.Windows.Forms.Label label6;
         private System.Windows.Forms.ComboBox cbLoai;
+        private System.Windows.Forms.ComboBox cbTinhTrang;
         private System.Windows.Forms.TextBox txtDC;
         private System.Windows.Forms.TextBox txtDt;
         private System.Windows.Forms.Button btnXoa;

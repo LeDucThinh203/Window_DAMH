@@ -22,6 +22,8 @@ namespace DoAn
             this.lblLogo = new System.Windows.Forms.Label();
             this.lblXinChao = new System.Windows.Forms.Label();
             this.lblThoiGian = new System.Windows.Forms.Label();
+            this.pbAvatar = new System.Windows.Forms.PictureBox();
+            ((System.ComponentModel.ISupportInitialize)(this.pbAvatar)).BeginInit();
             this.pnlSidebar = new System.Windows.Forms.Panel();
             this.btnNhanVien = new System.Windows.Forms.Button();
             this.btnChiTiet = new System.Windows.Forms.Button();
@@ -72,6 +74,7 @@ namespace DoAn
             //
             this.pnlTop.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(97)))), ((int)(((byte)(141)))));
             this.pnlTop.Controls.Add(this.lblLogo);
+            this.pnlTop.Controls.Add(this.pbAvatar);
             this.pnlTop.Controls.Add(this.lblXinChao);
             this.pnlTop.Controls.Add(this.lblThoiGian);
             this.pnlTop.Dock = System.Windows.Forms.DockStyle.Top;
@@ -96,9 +99,9 @@ namespace DoAn
             this.lblXinChao.BackColor = System.Drawing.Color.Transparent;
             this.lblXinChao.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
             this.lblXinChao.ForeColor = System.Drawing.Color.White;
-            this.lblXinChao.Location = new System.Drawing.Point(774, 20);
+            this.lblXinChao.Location = new System.Drawing.Point(800, 20);
             this.lblXinChao.Name = "lblXinChao";
-            this.lblXinChao.Size = new System.Drawing.Size(460, 25);
+            this.lblXinChao.Size = new System.Drawing.Size(434, 25);
             this.lblXinChao.TabIndex = 1;
             this.lblXinChao.Text = "Xin chào!";
             this.lblXinChao.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
@@ -108,12 +111,24 @@ namespace DoAn
             this.lblThoiGian.BackColor = System.Drawing.Color.Transparent;
             this.lblThoiGian.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.lblThoiGian.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(174)))), ((int)(((byte)(206)))), ((int)(((byte)(232)))));
-            this.lblThoiGian.Location = new System.Drawing.Point(774, 52);
+            this.lblThoiGian.Location = new System.Drawing.Point(800, 52);
             this.lblThoiGian.Name = "lblThoiGian";
-            this.lblThoiGian.Size = new System.Drawing.Size(460, 20);
+            this.lblThoiGian.Size = new System.Drawing.Size(434, 20);
             this.lblThoiGian.TabIndex = 2;
             this.lblThoiGian.Text = "--";
             this.lblThoiGian.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            //
+            // pbAvatar
+            //
+            this.pbAvatar.BackColor = System.Drawing.Color.Transparent;
+            this.pbAvatar.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.pbAvatar.Location = new System.Drawing.Point(730, 13);
+            this.pbAvatar.Name = "pbAvatar";
+            this.pbAvatar.Size = new System.Drawing.Size(64, 64);
+            this.pbAvatar.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pbAvatar.TabIndex = 3;
+            this.pbAvatar.TabStop = false;
+            ((System.ComponentModel.ISupportInitialize)(this.pbAvatar)).EndInit();
             //
             // pnlSidebar
             //
@@ -621,5 +636,6 @@ namespace DoAn
         private System.Windows.Forms.Label lblMoTaHang;
         private System.Windows.Forms.Label lblTenHang;
         private System.Windows.Forms.Label lblIconHang;
+        private System.Windows.Forms.PictureBox pbAvatar;
     }
 }
