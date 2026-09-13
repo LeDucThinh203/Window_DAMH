@@ -1,119 +1,149 @@
 using QuanLyBanHangEntity;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Data;
+using System.Linq;
+
 namespace QuanLyBanHangDAL
 {
     public class SQL_NhanVien
     {
-        KetNoiDB cn = new KetNoiDB();
-
-        string E(string s) { return (s ?? "").Replace("'", "''"); }
-
-        public string MigrateCotHinhAnhNhanVien()
-        {
-            try
-            {
-                string res = "";
-                string type = "";
-                try
-                {
-                    DataTable dt = cn.GetDataTable(@"SELECT DATA_TYPE, CHARACTER_MAXIMUM_LENGTH
-                        FROM INFORMATION_SCHEMA.COLUMNS
-                        WHERE TABLE_NAME = 'NhanVien' AND COLUMN_NAME = 'HinhAnh'");
-                    if (dt != null && dt.Rows.Count > 0)
-                    {
-                        type = dt.Rows[0]["DATA_TYPE"] == null ? "" : dt.Rows[0]["DATA_TYPE"].ToString().Trim().ToLower();
-                    }
-                }
-                catch (Exception ex) { return "Lỗi kiểm tra cấu trúc bảng NhanVien: " + ex.Message; }
-
-                if (type == "varbinary" || type == "binary" || type == "image")
-                {
-                    // Thử ALTER TABLE trực tiếp trước
-                    try
-                    {
-                        cn.ThucThiCauLenhSQL("ALTER TABLE NhanVien ALTER COLUMN HinhAnh NVARCHAR(500) NULL;");
-                        res = "OK: Đã đổi cột NhanVien.HinhAnh từ " + type + " sang NVARCHAR(500).";
-                        return res;
-                    }
-                    catch { }
-
-                    // Nếu ALTER trực tiếp thất bại (do index/ràng buộc), dùng cách thêm cột mới
-                    try
-                    {
-                        // Xóa cột tạm nếu còn sót từ lần trước
-                        try { cn.ThucThiCauLenhSQL("ALTER TABLE NhanVien DROP COLUMN HinhAnh_new;"); } catch { }
-
-                        // Thêm cột mới kiểu NVARCHAR
-                        cn.ThucThiCauLenhSQL("ALTER TABLE NhanVien ADD HinhAnh_new NVARCHAR(500) NULL;");
-
-                        // Xóa cột cũ kiểu binary
-                        cn.ThucThiCauLenhSQL("ALTER TABLE NhanVien DROP COLUMN HinhAnh;");
-
-                        // Đổi tên cột mới thành HinhAnh
-                        cn.ThucThiCauLenhSQL("EXEC sp_rename 'NhanVien.HinhAnh_new', 'HinhAnh', 'COLUMN';");
-
-                        res = "OK: Đã migrate cột NhanVien.HinhAnh từ " + type + " sang NVARCHAR(500) (phương án thay thế).";
-                    }
-                    catch (Exception ex2)
-                    {
-                        return "Lỗi ALTER TABLE NhanVien.HinhAnh: " + ex2.Message;
-                    }
-                }
-                else if (type == "nvarchar" || type == "varchar" || type == "ntext" || type == "text")
-                {
-                    res = "OK: Cột HinhAnh đã là kiểu chuỗi (" + type + ").";
-                }
-                else if (type == "")
-                {
-                    try
-                    {
-                        cn.ThucThiCauLenhSQL("ALTER TABLE NhanVien ADD HinhAnh NVARCHAR(500) NULL;");
-                        res = "OK: Đã thêm cột HinhAnh (NVARCHAR(500)) vào bảng NhanVien.";
-                    }
-                    catch (Exception ex) { return "Lỗi ADD COLUMN HinhAnh: " + ex.Message; }
-                }
-                else
-                {
-                    res = "Cảnh báo: Kiểu cột HinhAnh là '" + type + "' không xác định.";
-                }
-                return res;
-            }
-            catch (Exception ex) { return "Lỗi: " + ex.Message; }
-        }
-
+        // ----------------------------------------------------------------
+        // ĐĂNG NHẬP — trả DataTable để tương thích form Login hiện tại
+        // ----------------------------------------------------------------
         public DataTable DangNhap(string tenDN, string matKhau)
         {
-            return cn.GetDataTable("SELECT * FROM NhanVien WHERE TenDN = N'" + E(tenDN) + "' AND MatKhau = N'" + E(matKhau) + "'");
+            using (var db = new QuanLyBanHangContext())
+            {
+                var list = db.NhanViens
+                    .Where(n => n.TenDN == tenDN && n.MatKhau == matKhau)
+                    .ToList();
+
+                var dt = new DataTable();
+                dt.Columns.Add("MaNV");
+                dt.Columns.Add("TenNV");
+                dt.Columns.Add("DiaChi");
+                dt.Columns.Add("DienThoai");
+                dt.Columns.Add("HinhAnh");
+                dt.Columns.Add("TenDN");
+                dt.Columns.Add("MatKhau");
+                dt.Columns.Add("TinhTrang");
+
+                foreach (var n in list)
+                    dt.Rows.Add(n.MaNV, n.TenNV, n.DiaChi, n.DienThoai,
+                                n.HinhAnh, n.TenDN, n.MatKhau, n.TinhTrang);
+                return dt;
+            }
         }
 
+        // ----------------------------------------------------------------
+        // THÊM
+        // ----------------------------------------------------------------
         public void ThemDuLieu(EC_NhanVien et)
         {
-            cn.ThucThiCauLenhSQL(@"INSERT INTO NhanVien (MaNV, TenNV, DiaChi, DienThoai, HinhAnh, TenDN, MatKhau, TinhTrang) VALUES (N'" + E(et.MaNV) + "',N'" + E(et.TenNV) + "',N'" + E(et.DiaChi) + "',N'" + E(et.DienThoai) + "',N'" + E(et.HinhAnh) + "',N'" + E(et.TenDN) + "',N'" + E(et.MatKhau) + "',N'" + E(et.TinhTrang) + "')");
+            using (var db = new QuanLyBanHangContext())
+            {
+                db.NhanViens.Add(et);
+                db.SaveChanges();
+            }
         }
 
+        // ----------------------------------------------------------------
+        // SỬA
+        // ----------------------------------------------------------------
         public void SuaDuLieu(EC_NhanVien et)
         {
-            cn.ThucThiCauLenhSQL(@"UPDATE NhanVien SET TenNV =N'" + E(et.TenNV) + "', DiaChi =N'" + E(et.DiaChi) + "', DienThoai =N'" + E(et.DienThoai) + "', HinhAnh =N'" + E(et.HinhAnh) + "', TenDN =N'" + E(et.TenDN) + "', MatKhau =N'" + E(et.MatKhau) + "', TinhTrang = N'" + E(et.TinhTrang) + "' Where MaNV=N'" + E(et.MaNV) + "'");
+            using (var db = new QuanLyBanHangContext())
+            {
+                var nv = db.NhanViens.Find(et.MaNV);
+                if (nv == null) throw new Exception("Không tìm thấy nhân viên: " + et.MaNV);
+
+                nv.TenNV     = et.TenNV;
+                nv.DiaChi    = et.DiaChi;
+                nv.DienThoai = et.DienThoai;
+                nv.HinhAnh   = et.HinhAnh;
+                nv.TenDN     = et.TenDN;
+                nv.MatKhau   = et.MatKhau;
+                nv.TinhTrang = et.TinhTrang;
+
+                db.SaveChanges();
+            }
         }
 
+        // ----------------------------------------------------------------
+        // XÓA
+        // ----------------------------------------------------------------
         public void XoaDuLieu(EC_NhanVien et)
         {
-            cn.ThucThiCauLenhSQL(@"DELETE from NhanVien Where MaNV=N'" + E(et.MaNV) + "'");
+            using (var db = new QuanLyBanHangContext())
+            {
+                var nv = db.NhanViens.Find(et.MaNV);
+                if (nv != null)
+                {
+                    db.NhanViens.Remove(nv);
+                    db.SaveChanges();
+                }
+            }
         }
 
+        // ----------------------------------------------------------------
+        // TẠO BẢNG
+        // ----------------------------------------------------------------
         public DataTable TaoBang(string DieuKien)
         {
-            return cn.GetDataTable("SELECT * FROM NhanVien " + DieuKien);
+            using (var db = new QuanLyBanHangContext())
+            {
+                var query = db.NhanViens.AsQueryable();
+
+                string dk = (DieuKien ?? "").Trim();
+                if (!string.IsNullOrEmpty(dk) && dk.ToUpper().Contains("LIKE"))
+                {
+                    int start = dk.IndexOf("'%") + 2;
+                    int end   = dk.LastIndexOf("%'");
+                    if (start > 1 && end > start)
+                    {
+                        string keyword = dk.Substring(start, end - start);
+                        query = query.Where(n => n.TenNV.Contains(keyword)
+                                              || n.MaNV.Contains(keyword));
+                    }
+                }
+
+                var list = query.OrderBy(n => n.MaNV).ToList();
+
+                var dt = new DataTable();
+                dt.Columns.Add("MaNV");
+                dt.Columns.Add("TenNV");
+                dt.Columns.Add("DiaChi");
+                dt.Columns.Add("DienThoai");
+                dt.Columns.Add("HinhAnh");
+                dt.Columns.Add("TenDN");
+                dt.Columns.Add("MatKhau");
+                dt.Columns.Add("TinhTrang");
+
+                foreach (var n in list)
+                    dt.Rows.Add(n.MaNV, n.TenNV, n.DiaChi, n.DienThoai,
+                                n.HinhAnh, n.TenDN, n.MatKhau, n.TinhTrang);
+                return dt;
+            }
         }
+
+        // ----------------------------------------------------------------
+        // KIỂM TRA MÃ TRÙNG
+        // ----------------------------------------------------------------
         public bool KiemTraMaTrung(string ma)
         {
-            string s = cn.GetValue("SELECT COUNT(*) FROM NhanVien WHERE MaNV = N'" + E(ma) + "'");
-            return int.Parse(s) > 0;
+            using (var db = new QuanLyBanHangContext())
+            {
+                return db.NhanViens.Any(n => n.MaNV == ma);
+            }
+        }
+
+        // ----------------------------------------------------------------
+        // MIGRATE CỘT HÌNH ẢNH — giữ lại để BUS layer không bị lỗi compile
+        // EF đã quản lý schema nên hàm này chỉ return thông báo
+        // ----------------------------------------------------------------
+        public string MigrateCotHinhAnhNhanVien()
+        {
+            return "OK: EF quản lý schema. Không cần migrate thủ công.";
         }
     }
 }

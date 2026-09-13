@@ -1,65 +1,192 @@
 using QuanLyBanHangEntity;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
 using System.Data;
+using System.Linq;
+
 namespace QuanLyBanHangDAL
 {
     public class SQL_Hang
     {
-        KetNoiDB cn = new KetNoiDB();
-
-        string E(string s) { return (s ?? "").Replace("'", "''"); }
-     
+        // ----------------------------------------------------------------
+        // THÊM
+        // ----------------------------------------------------------------
         public void ThemDuLieu(EC_Hang et)
         {
-            cn.ThucThiCauLenhSQL(@"INSERT INTO Hang (MaHang, TenHang, DVT, DonGiaHang, NhaSX, MoTa, SoLuongCon, HinhAnh) VALUES (N'" + E(et.MaHang) + "',N'" + E(et.TenHang) + "',N'" + E(et.DVT) + "',N'" + E(et.DonGiaHang) + "',N'" + E(et.NhaSX) + "',N'" + E(et.MoTa) + "',N'" + E(et.SLCon) + "','" + E(et.HinhAnh) + "')");
+            using (var db = new QuanLyBanHangContext())
+            {
+                db.Hangs.Add(et);
+                db.SaveChanges();
+            }
         }
+
+        // ----------------------------------------------------------------
+        // SỬA
+        // ----------------------------------------------------------------
         public void SuaDuLieu(EC_Hang et)
         {
-            cn.ThucThiCauLenhSQL(@"UPDATE Hang SET TenHang =N'" + E(et.TenHang) + "', DVT =N'" + E(et.DVT) + "', DonGiaHang ='" + E(et.DonGiaHang) + "', NhaSX =N'" + E(et.NhaSX) + "', MoTa =N'" + E(et.MoTa) + "', SoLuongCon ='" + E(et.SLCon) + "', HinhAnh ='" + E(et.HinhAnh) + "' where Mahang = N'" + E(et.MaHang) + "'");
+            using (var db = new QuanLyBanHangContext())
+            {
+                var hang = db.Hangs.Find(et.MaHang);
+                if (hang == null) throw new Exception("Không tìm thấy hàng: " + et.MaHang);
+
+                hang.TenHang    = et.TenHang;
+                hang.DVT        = et.DVT;
+                hang.DonGiaHang = et.DonGiaHang;
+                hang.NhaSX      = et.NhaSX;
+                hang.MoTa       = et.MoTa;
+                hang.SoLuongCon = et.SoLuongCon;
+                hang.HinhAnh    = et.HinhAnh;
+
+                db.SaveChanges();
+            }
         }
+
+        // ----------------------------------------------------------------
+        // XÓA
+        // ----------------------------------------------------------------
         public void XoaDuLieu(EC_Hang et)
         {
-            cn.ThucThiCauLenhSQL(@"DELETE from Hang where MaHang =N'" + E(et.MaHang) + "'");
+            using (var db = new QuanLyBanHangContext())
+            {
+                var hang = db.Hangs.Find(et.MaHang);
+                if (hang != null)
+                {
+                    db.Hangs.Remove(hang);
+                    db.SaveChanges();
+                }
+            }
         }
+
+        // ----------------------------------------------------------------
+        // TẠO BẢNG — trả về DataTable để tương thích với UI DataGridView
+        // DieuKien ví dụ: "" | "WHERE TenHang LIKE N'%ao%'"
+        // ----------------------------------------------------------------
         public DataTable TaoBang(string DieuKien)
         {
-            return cn.GetDataTable("Select * from Hang " + DieuKien);
+            using (var db = new QuanLyBanHangContext())
+            {
+                // LINQ query, lọc phía client vì điều kiện động
+                var query = db.Hangs.AsQueryable();
+
+                // Áp dụng điều kiện tìm kiếm đơn giản nếu có (tìm theo tên)
+                string dk = (DieuKien ?? "").Trim();
+                if (!string.IsNullOrEmpty(dk) && dk.ToUpper().Contains("LIKE"))
+                {
+                    // Lấy chuỗi tìm kiếm từ điều kiện dạng "WHERE TenHang LIKE N'%xyz%'"
+                    int start = dk.IndexOf("'%") + 2;
+                    int end   = dk.LastIndexOf("%'");
+                    if (start > 1 && end > start)
+                    {
+                        string keyword = dk.Substring(start, end - start);
+                        query = query.Where(h => h.TenHang.Contains(keyword)
+                                              || h.MaHang.Contains(keyword)
+                                              || h.NhaSX.Contains(keyword));
+                    }
+                }
+
+                var list = query
+                    .OrderBy(h => h.MaHang)
+                    .ToList();
+
+                // Chuyển sang DataTable để DataGridView binding như cũ
+                var dt = new DataTable();
+                dt.Columns.Add("MaHang");
+                dt.Columns.Add("TenHang");
+                dt.Columns.Add("DVT");
+                dt.Columns.Add("DonGiaHang");
+                dt.Columns.Add("NhaSX");
+                dt.Columns.Add("MoTa");
+                dt.Columns.Add("SoLuongCon");
+                dt.Columns.Add("HinhAnh");
+
+                foreach (var h in list)
+                    dt.Rows.Add(h.MaHang, h.TenHang, h.DVT,
+                                h.DonGiaHang, h.NhaSX, h.MoTa,
+                                h.SoLuongCon, h.HinhAnh);
+                return dt;
+            }
         }
+
+        // ----------------------------------------------------------------
+        // LẤY DANH SÁCH DVT (distinct)
+        // ----------------------------------------------------------------
         public DataTable LayDanhSachDVT()
         {
-            return cn.GetDataTable("SELECT DISTINCT DVT FROM Hang WHERE ISNULL(DVT, N'') <> N'' ORDER BY DVT");
+            using (var db = new QuanLyBanHangContext())
+            {
+                var list = db.Hangs
+                    .Where(h => h.DVT != null && h.DVT != "")
+                    .Select(h => h.DVT)
+                    .Distinct()
+                    .OrderBy(dvt => dvt)
+                    .ToList();
+
+                var dt = new DataTable();
+                dt.Columns.Add("DVT");
+                foreach (var dvt in list)
+                    dt.Rows.Add(dvt);
+                return dt;
+            }
         }
+
+        // ----------------------------------------------------------------
+        // LẤY DANH SÁCH NHÀ SẢN XUẤT (distinct)
+        // ----------------------------------------------------------------
         public DataTable LayDanhSachNhaSX()
         {
-            return cn.GetDataTable("SELECT DISTINCT NhaSX FROM Hang WHERE ISNULL(NhaSX, N'') <> N'' ORDER BY NhaSX");
+            using (var db = new QuanLyBanHangContext())
+            {
+                var list = db.Hangs
+                    .Where(h => h.NhaSX != null && h.NhaSX != "")
+                    .Select(h => h.NhaSX)
+                    .Distinct()
+                    .OrderBy(n => n)
+                    .ToList();
+
+                var dt = new DataTable();
+                dt.Columns.Add("NhaSX");
+                foreach (var n in list)
+                    dt.Rows.Add(n);
+                return dt;
+            }
         }
+
+        // ----------------------------------------------------------------
+        // KIỂM TRA MÃ TRÙNG
+        // ----------------------------------------------------------------
         public bool KiemTraMaTrung(string ma)
         {
-            string s = cn.GetValue("SELECT COUNT(*) FROM Hang WHERE MaHang = N'" + E(ma) + "'");
-            return int.Parse(s) > 0;
+            using (var db = new QuanLyBanHangContext())
+            {
+                return db.Hangs.Any(h => h.MaHang == ma);
+            }
         }
+
+        // ----------------------------------------------------------------
+        // LẤY SỐ LƯỢNG CÒN
+        // ----------------------------------------------------------------
         public decimal LaySoLuongCon(string MaHang)
         {
-            try
+            using (var db = new QuanLyBanHangContext())
             {
-                string v = cn.GetValue("SELECT ISNULL(SoLuongCon,0) FROM Hang WHERE MaHang = N'" + E(MaHang) + "'");
-                decimal kq;
-                decimal.TryParse(v ?? "0", out kq);
-                return kq;
+                var hang = db.Hangs.Find(MaHang);
+                return hang?.SoLuongCon ?? 0;
             }
-            catch { return 0; }
         }
+
+        // ----------------------------------------------------------------
+        // CẬP NHẬT SỐ LƯỢNG CÒN (+/-)
+        // ----------------------------------------------------------------
         public void CapNhatSoLuongCon(string MaHang, decimal SoLuongThayDoi)
         {
-            // SoLuongThayDoi  > 0 : cộng SL vào kho (trả hàng / xóa Chi Tiết)
-            // SoLuongThayDoi  < 0 : trừ SL khỏi kho (xuất bán / thêm Chi Tiết / tăng SL Sửa)
-            string thaydoi = SoLuongThayDoi.ToString(System.Globalization.CultureInfo.InvariantCulture);
-            cn.ThucThiCauLenhSQL(@"UPDATE Hang SET SoLuongCon = ISNULL(SoLuongCon,0) + (" + thaydoi + @") WHERE MaHang = N'" + E(MaHang) + "'");
+            using (var db = new QuanLyBanHangContext())
+            {
+                var hang = db.Hangs.Find(MaHang);
+                if (hang == null) throw new Exception("Không tìm thấy hàng: " + MaHang);
+
+                hang.SoLuongCon = (hang.SoLuongCon ?? 0) + (int)SoLuongThayDoi;
+                db.SaveChanges();
+            }
         }
     }
 }

@@ -13,3 +13,5 @@ e:\NamHoc_2023-2024\Lap_Trinh_Tren_Moi_Truong_Window\DAMH_FINAl\Window_DAMH\Quan
 e:\NamHoc_2023-2024\Lap_Trinh_Tren_Moi_Truong_Window\DAMH_FINAl\Window_DAMH\QuanLyBanHangBus\obj\Debug\QuanLyBanHangBus.csprojResolveAssemblyReference.cache
 e:\NamHoc_2023-2024\Lap_Trinh_Tren_Moi_Truong_Window\DAMH_FINAl\Window_DAMH\QuanLyBanHangBus\obj\Debug\QuanLyBanHangBus.dll
 e:\NamHoc_2023-2024\Lap_Trinh_Tren_Moi_Truong_Window\DAMH_FINAl\Window_DAMH\QuanLyBanHangBus\obj\Debug\QuanLyBanHangBus.pdb
+e:\NamHoc_2023-2024\CV\Window_DAMH\QuanLyBanHangBus\obj\Debug\QuanLyBanHangBus.dll
+e:\NamHoc_2023-2024\CV\Window_DAMH\QuanLyBanHangBus\obj\Debug\QuanLyBanHangBus.pdb

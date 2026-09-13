@@ -25,3 +25,5 @@ e:\NamHoc_2023-2024\Lap_Trinh_Tren_Moi_Truong_Window\DAMH_FINAl\Window_DAMH\DoAn
 e:\NamHoc_2023-2024\Lap_Trinh_Tren_Moi_Truong_Window\DAMH_FINAl\Window_DAMH\DoAn\bin\Debug\normnfkd.nlp
 e:\NamHoc_2023-2024\Lap_Trinh_Tren_Moi_Truong_Window\DAMH_FINAl\Window_DAMH\DoAn\obj\Debug\DoAn.exe
 e:\NamHoc_2023-2024\Lap_Trinh_Tren_Moi_Truong_Window\DAMH_FINAl\Window_DAMH\DoAn\obj\Debug\DoAn.pdb
+e:\NamHoc_2023-2024\CV\Window_DAMH\DoAn\obj\Debug\DoAn.exe
+e:\NamHoc_2023-2024\CV\Window_DAMH\DoAn\obj\Debug\DoAn.pdb

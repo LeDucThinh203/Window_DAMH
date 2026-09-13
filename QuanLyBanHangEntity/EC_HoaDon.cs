@@ -1,21 +1,32 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace QuanLyBanHangEntity
 {
+    [Table("HoaDon")]
     public class EC_HoaDon
     {
-        private string _MaHD;
-        private string _NgayLap;
-        private string _MaKH;
-        private string _MaNV;
+        [Key]
+        [StringLength(50)]
+        public string MaHD { get; set; }
 
-        public string MaHD { get { return _MaHD; } set { _MaHD = value; } }
-        public string NgayLap { get { return _NgayLap; } set { _NgayLap = value; } }
-        public string MaKH { get { return _MaKH; } set { _MaKH = value; } }
-        public string MaNV { get { return _MaNV; } set { _MaNV = value; } }
+        public DateTime? NgayLap { get; set; }
+
+        [StringLength(50)]
+        public string MaKH { get; set; }
+
+        [StringLength(50)]
+        public string MaNV { get; set; }
+
+        // Navigation properties
+        [ForeignKey("MaKH")]
+        public virtual EC_KhachHang KhachHang { get; set; }
+
+        [ForeignKey("MaNV")]
+        public virtual EC_NhanVien NhanVien { get; set; }
+
+        public virtual ICollection<EC_ChiTietHoaDon> ChiTietHoaDons { get; set; } = new List<EC_ChiTietHoaDon>();
     }
 }

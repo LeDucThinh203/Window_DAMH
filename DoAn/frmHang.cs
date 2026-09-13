@@ -338,7 +338,8 @@ namespace DoAn
             {
                 ec.MaHang = txtMa.Text; ec.TenHang = txtTen.Text;
                 ec.DVT = (cbDVT.SelectedValue != null) ? cbDVT.SelectedValue.ToString() : ((cbDVT.Text != null) ? cbDVT.Text : "");
-                ec.DonGiaHang = txtDonGia.Text;
+                decimal donGiaParsed;
+                ec.DonGiaHang = decimal.TryParse(txtDonGia.Text, out donGiaParsed) ? donGiaParsed : 0;
                 ec.NhaSX = (cbNhaSX.SelectedValue != null) ? cbNhaSX.SelectedValue.ToString() : ((cbNhaSX.Text != null) ? cbNhaSX.Text : "");
                 ec.MoTa = txtMoTa.Text; ec.SLCon = txtSLCon.Text; ec.HinhAnh = txtHinhAnh.Text;
                 if (themmoi)

@@ -1,29 +1,45 @@
-using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace QuanLyBanHangEntity
 {
+    [Table("Hang")]
     public class EC_Hang
     {
-        private string _MaHang;
-        private string _TenHang;
-        private string _DVT;
-        private string _DonGiaHang;
-        private string _NhaSX;
-        private string _MoTa;
-        private string _SLCon;
-        private string _HinhAnh;
+        [Key]
+        [StringLength(50)]
+        public string MaHang { get; set; }
 
-        public string MaHang { get { return _MaHang; } set { _MaHang = value; } }
-        public string TenHang { get { return _TenHang; } set { _TenHang = value; } }
-        public string DVT { get { return _DVT; } set { _DVT = value; } }
-        public string DonGiaHang { get { return _DonGiaHang; } set { _DonGiaHang = value; } }
-        public string NhaSX { get { return _NhaSX; } set { _NhaSX = value; } }
-        public string MoTa { get { return _MoTa; } set { _MoTa = value; } }
-        public string SLCon { get { return _SLCon; } set { _SLCon = value; } }
-        public string HinhAnh { get { return _HinhAnh; } set { _HinhAnh = value; } }
+        [StringLength(100)]
+        public string TenHang { get; set; }
+
+        [StringLength(20)]
+        public string DVT { get; set; }
+
+        [Column(TypeName = "decimal")]
+        public decimal? DonGiaHang { get; set; }
+
+        [StringLength(100)]
+        public string NhaSX { get; set; }
+
+        [StringLength(500)]
+        public string MoTa { get; set; }
+
+        public int? SoLuongCon { get; set; }
+
+        // Tên property cũ là SLCon nhưng cột DB là SoLuongCon — dùng NotMapped alias
+        [NotMapped]
+        public string SLCon
+        {
+            get { return SoLuongCon.HasValue ? SoLuongCon.Value.ToString() : "0"; }
+            set { if (int.TryParse(value, out int v)) SoLuongCon = v; }
+        }
+
+        [StringLength(500)]
+        public string HinhAnh { get; set; }
+
+        // Navigation property
+        public virtual ICollection<EC_ChiTietHoaDon> ChiTietHoaDons { get; set; } = new List<EC_ChiTietHoaDon>();
     }
 }

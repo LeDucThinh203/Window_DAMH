@@ -328,7 +328,7 @@ namespace DoAn
                             MessageBoxButtons.OK, MessageBoxIcon.Warning);
                         return;
                     }
-                    ec.MaHD = maHD; ec.MaHang = maHang; ec.SoLuong = sl.ToString(); ec.DonGia = dg.ToString(); ec.ThanhTien = tt.ToString();
+                    ec.MaHD = maHD; ec.MaHang = maHang; ec.SoLuong = (int)sl; ec.DonGia = dg; ec.ThanhTien = tt;
                     bus.ThemDuLieu(ec);
                     busHang.CapNhatSoLuongCon(maHang, -sl);
                     decimal slMoi = slCon - sl;
@@ -342,7 +342,7 @@ namespace DoAn
                         decimal slCon = busHang.LaySoLuongCon(maHang);
                         if (chenhLech > slCon) { MessageBox.Show(this, "Tồn kho không đủ để tăng số lượng!\nMặt hàng [" + maHang + " - " + tenHang + "] chỉ còn " + Fmoney(slCon) + " trong kho.\nCần thêm: " + Fmoney(chenhLech), "Hết Hàng", MessageBoxButtons.OK, MessageBoxIcon.Stop); try { txtSoLuong.Focus(); txtSoLuong.SelectAll(); } catch { } return; }
                     }
-                    ec.MaHD = maHD; ec.MaHang = maHang; ec.SoLuong = sl.ToString(); ec.DonGia = dg.ToString(); ec.ThanhTien = tt.ToString();
+                    ec.MaHD = maHD; ec.MaHang = maHang; ec.SoLuong = (int)sl; ec.DonGia = dg; ec.ThanhTien = tt;
                     bus.SuaDuLieu(ec);
                     if (chenhLech != 0) busHang.CapNhatSoLuongCon(maHang, -chenhLech);
                     string msgChenh = "";

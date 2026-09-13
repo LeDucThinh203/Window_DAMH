@@ -8,3 +8,5 @@ e:\NamHoc_2023-2024\Lap_Trinh_Tren_Moi_Truong_Window\DAMH_FINAl\Window_DAMH\Quan
 e:\NamHoc_2023-2024\Lap_Trinh_Tren_Moi_Truong_Window\DAMH_FINAl\Window_DAMH\QuanLyBanHangEntity\obj\Debug\QuanLyBanHangEntity.dll
 e:\NamHoc_2023-2024\Lap_Trinh_Tren_Moi_Truong_Window\DAMH_FINAl\Window_DAMH\QuanLyBanHangEntity\obj\Debug\QuanLyBanHangEntity.pdb
 e:\NamHoc_2023-2024\Lap_Trinh_Tren_Moi_Truong_Window\DAMH_FINAl\Window_DAMH\QuanLyBanHangEntity\obj\Debug\QuanLyBanHangEntity.csprojResolveAssemblyReference.cache
+e:\NamHoc_2023-2024\CV\Window_DAMH\QuanLyBanHangEntity\obj\Debug\QuanLyBanHangEntity.dll
+e:\NamHoc_2023-2024\CV\Window_DAMH\QuanLyBanHangEntity\obj\Debug\QuanLyBanHangEntity.pdb

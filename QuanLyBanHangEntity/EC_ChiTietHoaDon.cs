@@ -1,23 +1,32 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace QuanLyBanHangEntity
 {
+    [Table("ChiTietHoaDon")]
     public class EC_ChiTietHoaDon
     {
-        private string _MaHD;
-        private string _MaHang;
-        private string _SoLuong;
-        private string _DonGia;
-        private string _ThanhTien;
+        // Khóa chính ghép (MaHD + MaHang) — cấu hình trong DbContext
+        [StringLength(50)]
+        public string MaHD { get; set; }
 
-        public string MaHD { get { return _MaHD; } set { _MaHD = value; } }
-        public string MaHang { get { return _MaHang; } set { _MaHang = value; } }
-        public string SoLuong { get { return _SoLuong; } set { _SoLuong = value; } }
-        public string DonGia { get { return _DonGia; } set { _DonGia = value; } }
-        public string ThanhTien { get { return _ThanhTien; } set { _ThanhTien = value; } }
+        [StringLength(50)]
+        public string MaHang { get; set; }
+
+        [Column("SoLuongMua")]
+        public int? SoLuong { get; set; }
+
+        [Column("DonGiaBan", TypeName = "decimal")]
+        public decimal? DonGia { get; set; }
+
+        [Column(TypeName = "decimal")]
+        public decimal? ThanhTien { get; set; }
+
+        // Navigation properties
+        [ForeignKey("MaHD")]
+        public virtual EC_HoaDon HoaDon { get; set; }
+
+        [ForeignKey("MaHang")]
+        public virtual EC_Hang Hang { get; set; }
     }
 }

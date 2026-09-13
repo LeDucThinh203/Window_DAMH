@@ -130,7 +130,9 @@ namespace DoAn
             if (txtMaHD.Text == "" || cbMaKH.SelectedValue == null) { MessageBox.Show("Xin mời nhập đầy đủ thông tin (Mã HĐ, chọn Khách Hàng)"); return; }
             try
             {
-                ec.MaHD = txtMaHD.Text; ec.NgayLap = txtNgayLap.Text;
+                ec.MaHD = txtMaHD.Text;
+                DateTime ngayLapParsed;
+                ec.NgayLap = DateTime.TryParse(txtNgayLap.Text, out ngayLapParsed) ? ngayLapParsed : DateTime.Now;
                 ec.MaKH = (cbMaKH.SelectedValue != null) ? cbMaKH.SelectedValue.ToString() : "";
                 ec.MaNV = (cbMaNV.SelectedValue != null) ? cbMaNV.SelectedValue.ToString() : "";
                 if (themmoi)
